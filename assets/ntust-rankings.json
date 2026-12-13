@@ -1,0 +1,172 @@
+{
+  "institution": "國立臺灣科技大學",
+  "updatedAt": "2026-12-13",
+  "years": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027],
+  "agencies": {
+    "THE": {
+      "name": "Times Higher Education",
+      "world": [
+        { "year": 2018, "rank": "401–500", "plot": 450 },
+        { "year": 2019, "rank": "401–500", "plot": 450 },
+        { "year": 2020, "rank": "501–600", "plot": 550 },
+        { "year": 2021, "rank": "501–600", "plot": 550 },
+        { "year": 2022, "rank": "601–800", "plot": 700 },
+        { "year": 2023, "rank": "601–800", "plot": 700 },
+        { "year": 2024, "rank": "401–500", "plot": 450 },
+        { "year": 2025, "rank": "401–500", "plot": 450 },
+        { "year": 2026, "rank": "401–500", "plot": 450 },
+        { "year": 2027, "rank": "451–500", "plot": 475.5 }
+      ],
+      "asia": [
+        { "year": 2018, "rank": "42", "plot": 42 },
+        { "year": 2019, "rank": "61", "plot": 61 },
+        { "year": 2020, "rank": "80", "plot": 80 },
+        { "year": 2021, "rank": "91", "plot": 91 },
+        { "year": 2022, "rank": "118", "plot": 118 },
+        { "year": 2023, "rank": "=137", "plot": 137 },
+        { "year": 2024, "rank": "=71", "plot": 71 },
+        { "year": 2025, "rank": "=74", "plot": 74 },
+        { "year": 2026, "rank": "86", "plot": 86 },
+        { "year": 2027, "rank": null, "plot": null, "status": "not-yet-published" }
+      ]
+    },
+    "QS": {
+      "name": "Quacquarelli Symonds",
+      "world": [
+        { "year": 2018, "rank": "=264", "plot": 264 },
+        { "year": 2019, "rank": "=257", "plot": 257 },
+        { "year": 2020, "rank": "=251", "plot": 251 },
+        { "year": 2021, "rank": "267", "plot": 267 },
+        { "year": 2022, "rank": "=314", "plot": 314 },
+        { "year": 2023, "rank": "327", "plot": 327 },
+        { "year": 2024, "rank": "=387", "plot": 387 },
+        { "year": 2025, "rank": "392", "plot": 392 },
+        { "year": 2026, "rank": "=345", "plot": 345 },
+        { "year": 2027, "rank": "=379", "plot": 379 }
+      ],
+      "asia": [
+        { "year": 2018, "rank": "47", "plot": 47 },
+        { "year": 2019, "rank": "49", "plot": 49 },
+        { "year": 2020, "rank": "47", "plot": 47 },
+        { "year": 2021, "rank": "48", "plot": 48 },
+        { "year": 2022, "rank": "50", "plot": 50 },
+        { "year": 2023, "rank": "=59", "plot": 59 },
+        { "year": 2024, "rank": "74", "plot": 74 },
+        { "year": 2025, "rank": "66", "plot": 66 },
+        { "year": 2026, "rank": "46", "plot": 46 },
+        { "year": 2027, "rank": "54", "plot": 54 }
+      ]
+    }
+  },
+  "methodology": {
+    "rankBands": "THE 世界排名以原榜單區間保留；圖表使用區間中點作為繪圖值。名次前的等號代表並列名次，表格保留原始記號。",
+    "missing": "null 表示該年度區域榜單截至資料更新日尚未公布。",
+    "chart": "世界與亞洲名次使用不同的縱軸；縱軸反轉，名次數值越小代表排名越前。"
+  },
+  "sources": {
+    "THE": [
+      {
+        "label": "THE 世界排名官方校方頁",
+        "covers": "2027 世界排名",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/national-taiwan-university-science-and-technology-taiwan-tech"
+      },
+      {
+        "label": "THE 世界排名歷年表",
+        "covers": "2018–2027 世界排名",
+        "url": "https://xuanxiao.org/en/universities/national-taiwan-university-of-science-and-technology"
+      },
+      {
+        "label": "THE 亞洲排名 2026 官方榜單",
+        "covers": "2026 亞洲排名",
+        "url": "https://www.student-cms.prd.timeshighereducation.com/student/best-universities/best-universities-asia"
+      },
+      {
+        "label": "臺科大 2026 THE 亞洲排名公告",
+        "covers": "2026 亞洲排名",
+        "url": "https://www.secretariat.ntust.edu.tw/p/404-1063-148866.php?Lang=en"
+      },
+      {
+        "label": "臺科大 2025 THE 亞洲排名公告",
+        "covers": "2025 亞洲排名",
+        "url": "https://www.ntust.edu.tw/p/404-1000-137269.php?Lang=en"
+      },
+      {
+        "label": "臺科大 2024 THE 亞洲排名公告",
+        "covers": "2024 亞洲排名",
+        "url": "https://www.ntust.edu.tw/p/404-1000-126357.php?Lang=en"
+      },
+      {
+        "label": "教育部大學社會責任年報",
+        "covers": "2023 THE 亞洲排名",
+        "url": "https://usr.moe.gov.tw/upload/Report/01/%E3%80%902023%E5%B9%B4%E5%A4%A7%E5%AD%B8%E7%A4%BE%E6%9C%83%E8%B2%AC%E4%BB%BB%E5%B9%B4%E5%A0%B1%E3%80%91-%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8_6603c0506f113.pdf"
+      },
+      {
+        "label": "THE 亞洲排名 2018 完整榜單",
+        "covers": "2018 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2018"
+      },
+      {
+        "label": "THE 亞洲排名 2019 完整榜單",
+        "covers": "2019 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2019?page=2"
+      },
+      {
+        "label": "THE 亞洲排名 2020 完整榜單",
+        "covers": "2020 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2020?page=2"
+      },
+      {
+        "label": "THE 亞洲排名 2021 完整榜單",
+        "covers": "2021 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2021?page=2"
+      },
+      {
+        "label": "THE 亞洲排名 2022 完整榜單",
+        "covers": "2022 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2022?page=3"
+      },
+      {
+        "label": "THE 亞洲排名 2023 完整榜單",
+        "covers": "2023 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2023?page=3"
+      }
+    ],
+    "QS": [
+      {
+        "label": "QS 世界排名官方校方頁",
+        "covers": "2021–2027 世界排名",
+        "url": "https://www.topuniversities.com/universities/national-taiwan-university-science-technology-taiwan-tech"
+      },
+      {
+        "label": "QS 世界排名歷年校方資料",
+        "covers": "2018–2027 世界排名",
+        "url": "https://www.qs-topuniversities.cn/en/universities/national-taiwan-university-science-technology-taiwan-tech"
+      },
+      {
+        "label": "QS 亞洲排名 2018 官方榜單",
+        "covers": "2018 亞洲排名",
+        "url": "https://www.topuniversities.com/system/files/pdf-uploads/qsasiauniversityrankings2018supplement.pdf"
+      },
+      {
+        "label": "QS 亞洲排名歷年表",
+        "covers": "2018–2027 亞洲排名",
+        "url": "https://uni.menggy.com/qs-asia-university-rankings/national-taiwan-university-science-technology-taiwan-tech"
+      },
+      {
+        "label": "臺科大 2027 QS 亞洲排名公告",
+        "covers": "2027 亞洲排名",
+        "url": "https://www.ntust.edu.tw/p/406-1000-154407,r1182.php?Lang=en"
+      },
+      {
+        "label": "臺科大 2025 QS 亞洲排名公告",
+        "covers": "2025 亞洲排名",
+        "url": "https://www.ntust.edu.tw/p/404-1000-132600.php?Lang=en"
+      },
+      {
+        "label": "臺科大 2026 QS 亞洲排名資料",
+        "covers": "2026 亞洲排名",
+        "url": "https://www.secretariat.ntust.edu.tw/var/file/63/1063/img/730956601.pdf"
+      }
+    ]
+  }
+}

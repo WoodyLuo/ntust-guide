@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7ee" />
+    <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
+    <link rel="icon" type="image/png" sizes="128x128" href="assets/brand-mark.png" />
+    <meta
+      name="description"
+      content="跟著臺科大吉祥物坂守與蘿絲，認識實作學習、七大學院與校園生活。"
+    />
+    <title>一起認識臺科大｜Taiwan Tech 校園探索</title>
+    <link rel="stylesheet" href="styles.css?v=20261214-guide-five-steps-1" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js" defer></script>
+    <!-- Keep this file:// fallback synchronized with assets/ntust-rankings.json. -->
+    <script type="application/json" id="ranking-data-fallback">
+{
+  "institution": "國立臺灣科技大學",
+  "updatedAt": "2026-12-13",
+  "years": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027],
+  "agencies": {
+    "THE": {
+      "name": "Times Higher Education",
+      "world": [
+        { "year": 2018, "rank": "401–500", "plot": 450 },
+        { "year": 2019, "rank": "401–500", "plot": 450 },
+        { "year": 2020, "rank": "501–600", "plot": 550 },
+        { "year": 2021, "rank": "501–600", "plot": 550 },
+        { "year": 2022, "rank": "601–800", "plot": 700 },
+        { "year": 2023, "rank": "601–800", "plot": 700 },
+        { "year": 2024, "rank": "401–500", "plot": 450 },
+        { "year": 2025, "rank": "401–500", "plot": 450 },
+        { "year": 2026, "rank": "401–500", "plot": 450 },
+        { "year": 2027, "rank": "451–500", "plot": 475.5 }
+      ],
+      "asia": [
+        { "year": 2018, "rank": "42", "plot": 42 },
+        { "year": 2019, "rank": "61", "plot": 61 },
+        { "year": 2020, "rank": "80", "plot": 80 },
+        { "year": 2021, "rank": "91", "plot": 91 },
+        { "year": 2022, "rank": "118", "plot": 118 },
+        { "year": 2023, "rank": "=137", "plot": 137 },
+        { "year": 2024, "rank": "=71", "plot": 71 },
+        { "year": 2025, "rank": "=74", "plot": 74 },
+        { "year": 2026, "rank": "86", "plot": 86 },
+        { "year": 2027, "rank": null, "plot": null, "status": "not-yet-published" }
+      ]
+    },
+    "QS": {
+      "name": "Quacquarelli Symonds",
+      "world": [
+        { "year": 2018, "rank": "=264", "plot": 264 },
+        { "year": 2019, "rank": "=257", "plot": 257 },
+        { "year": 2020, "rank": "=251", "plot": 251 },
+        { "year": 2021, "rank": "267", "plot": 267 },
+        { "year": 2022, "rank": "=314", "plot": 314 },
+        { "year": 2023, "rank": "327", "plot": 327 },
+        { "year": 2024, "rank": "=387", "plot": 387 },
+        { "year": 2025, "rank": "392", "plot": 392 },
+        { "year": 2026, "rank": "=345", "plot": 345 },
+        { "year": 2027, "rank": "=379", "plot": 379 }
+      ],
+      "asia": [
+        { "year": 2018, "rank": "47", "plot": 47 },
+        { "year": 2019, "rank": "49", "plot": 49 },
+        { "year": 2020, "rank": "47", "plot": 47 },
+        { "year": 2021, "rank": "48", "plot": 48 },
+        { "year": 2022, "rank": "50", "plot": 50 },
+        { "year": 2023, "rank": "=59", "plot": 59 },
+        { "year": 2024, "rank": "74", "plot": 74 },
+        { "year": 2025, "rank": "66", "plot": 66 },
+        { "year": 2026, "rank": "46", "plot": 46 },
+        { "year": 2027, "rank": "54", "plot": 54 }
+      ]
+    }
+  },
+  "methodology": {
+    "rankBands": "THE 世界排名以原榜單區間保留；圖表使用區間中點作為繪圖值。名次前的等號代表並列名次，表格保留原始記號。",
+    "missing": "null 表示該年度區域榜單截至資料更新日尚未公布。",
+    "chart": "世界與亞洲名次使用不同的縱軸；縱軸反轉，名次數值越小代表排名越前。"
+  },
+  "sources": {
+    "THE": [
+      {
+        "label": "THE 世界排名官方校方頁",
+        "covers": "2027 世界排名",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/national-taiwan-university-science-and-technology-taiwan-tech"
+      },
+      {
+        "label": "THE 世界排名歷年表",
+        "covers": "2018–2027 世界排名",
+        "url": "https://xuanxiao.org/en/universities/national-taiwan-university-of-science-and-technology"
+      },
+      {
+        "label": "THE 亞洲排名 2026 官方榜單",
+        "covers": "2026 亞洲排名",
+        "url": "https://www.student-cms.prd.timeshighereducation.com/student/best-universities/best-universities-asia"
+      },
+      {
+        "label": "臺科大 2026 THE 亞洲排名公告",
+        "covers": "2026 亞洲排名",
+        "url": "https://www.secretariat.ntust.edu.tw/p/404-1063-148866.php?Lang=en"
+      },
+      {
+        "label": "臺科大 2025 THE 亞洲排名公告",
+        "covers": "2025 亞洲排名",
+        "url": "https://www.ntust.edu.tw/p/404-1000-137269.php?Lang=en"
+      },
+      {
+        "label": "臺科大 2024 THE 亞洲排名公告",
+        "covers": "2024 亞洲排名",
+        "url": "https://www.ntust.edu.tw/p/404-1000-126357.php?Lang=en"
+      },
+      {
+        "label": "教育部大學社會責任年報",
+        "covers": "2023 THE 亞洲排名",
+        "url": "https://usr.moe.gov.tw/upload/Report/01/%E3%80%902023%E5%B9%B4%E5%A4%A7%E5%AD%B8%E7%A4%BE%E6%9C%83%E8%B2%AC%E4%BB%BB%E5%B9%B4%E5%A0%B1%E3%80%91-%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8_6603c0506f113.pdf"
+      },
+      {
+        "label": "THE 亞洲排名 2018 完整榜單",
+        "covers": "2018 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2018"
+      },
+      {
+        "label": "THE 亞洲排名 2019 完整榜單",
+        "covers": "2019 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2019?page=2"
+      },
+      {
+        "label": "THE 亞洲排名 2020 完整榜單",
+        "covers": "2020 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2020?page=2"
+      },
+      {
+        "label": "THE 亞洲排名 2021 完整榜單",
+        "covers": "2021 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2021?page=2"
+      },
+      {
+        "label": "THE 亞洲排名 2022 完整榜單",
+        "covers": "2022 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2022?page=3"
+      },
+      {
+        "label": "THE 亞洲排名 2023 完整榜單",
+        "covers": "2023 亞洲排名",
+        "url": "https://xuanxiao.org/en/rankings/the/regional/asia-university-rankings/2023?page=3"
+      }
+    ],
+    "QS": [
+      {
+        "label": "QS 世界排名官方校方頁",
+        "covers": "2021–2027 世界排名",
+        "url": "https://www.topuniversities.com/universities/national-taiwan-university-science-technology-taiwan-tech"
+      },
+      {
+        "label": "QS 世界排名歷年校方資料",
+        "covers": "2018–2027 世界排名",
+        "url": "https://www.qs-topuniversities.cn/en/universities/national-taiwan-university-science-technology-taiwan-tech"
+      },
+      {
+        "label": "QS 亞洲排名 2018 官方榜單",
+        "covers": "2018 亞洲排名",
+        "url": "https://www.topuniversities.com/system/files/pdf-uploads/qsasiauniversityrankings2018supplement.pdf"
+      },
+      {
+        "label": "QS 亞洲排名歷年表",
+        "covers": "2018–2027 亞洲排名",
+        "url": "https://uni.menggy.com/qs-asia-university-rankings/national-taiwan-university-science-technology-taiwan-tech"
+      },
+      {
+        "label": "臺科大 2027 QS 亞洲排名公告",
+        "covers": "2027 亞洲排名",
+        "url": "https://www.ntust.edu.tw/p/406-1000-154407,r1182.php?Lang=en"
+      },
+      {
+        "label": "臺科大 2025 QS 亞洲排名公告",
+        "covers": "2025 亞洲排名",
+        "url": "https://www.ntust.edu.tw/p/404-1000-132600.php?Lang=en"
+      },
+      {
+        "label": "臺科大 2026 QS 亞洲排名資料",
+        "covers": "2026 亞洲排名",
+        "url": "https://www.secretariat.ntust.edu.tw/var/file/63/1063/img/730956601.pdf"
+      }
+    ]
+  }
+}
+    </script>
+    <script src="script.js?v=20261214-guide-five-steps-3" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="一起認識臺科大，回首頁">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy">
+          <strong>TAIWAN TECH</strong>
+          <small>一起認識臺科大</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#about">認識台科大</a>
+        <a href="#story">臺科大特色</a>
+        <a href="#colleges">探索學院</a>
+        <a href="#campus">校園地圖</a>
+        <a href="#visit">來校看看</a>
+      </nav>
+      <button class="nav-cta" type="button" data-open-guide>吉祥物導覽 <span aria-hidden="true">↗</span></button>
+      <button class="menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="行動版導覽" hidden>
+      <a href="#about">認識台科大</a>
+      <a href="#story">臺科大特色</a>
+      <a href="#colleges">探索學院</a>
+      <a href="#campus">校園地圖</a>
+      <a href="#visit">來校看看</a>
+      <button class="mobile-nav-guide" type="button" data-open-guide>吉祥物導覽</button>
+    </nav>
+
+    <main id="main" class="book-shell">
+      <div class="book-page book-page-cover" data-book-page="top" data-book-title="封面">
+      <section class="hero section-shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> HIGH SCHOOLERS · CAMPUS GUIDE</p>
+          <h1 id="hero-title">把好奇心，<br /><span>做成你的下一步。</span></h1>
+          <p class="hero-lede">
+            大學不只是選一個科系，也是開始動手、跨出領域，試著回答自己的問題。坂守和蘿絲帶你認識臺科大。
+          </p>
+          <div class="hero-actions">
+            <button class="button button-dark" type="button" data-open-guide>先聽吉祥物介紹 <span aria-hidden="true">↓</span></button>
+            <a class="text-link" href="#colleges">我想直接探索 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note"><span class="note-star" aria-hidden="true">✳</span> 一所讓想法落地的科技大學</div>
+        </div>
+
+        <div class="hero-art" aria-label="臺科大吉祥物坂守與蘿絲">
+          <div class="art-sun" aria-hidden="true"></div>
+          <span class="art-label label-one" aria-hidden="true">MAKE<br />IT REAL!</span>
+          <span class="art-label label-two" aria-hidden="true">HELLO<br />FUTURE</span>
+          <span class="doodle-spark spark-one" aria-hidden="true">✳</span>
+          <span class="doodle-spark spark-two" aria-hidden="true">✦</span>
+          <div class="mascot-pair">
+            <img class="hero-mascot benjamin" data-mascot="benjamin" data-mascot-action="walk" src="assets/benjamin-walk.gif" alt="坂守，一隻穿著臺科大上衣的老虎吉祥物，正在走路" />
+            <img class="hero-mascot rossie" data-mascot="rossie" data-mascot-action="walk" src="assets/rossie-walk.gif" alt="蘿絲，臺科大的鴨子吉祥物，正在走路" />
+          </div>
+          <div class="hero-speech"><span class="speech-tail" aria-hidden="true"></span><strong>嗨！一起來認識臺科大吧</strong><small>坂守 Benjamin &amp; 蘿絲 Rossie</small></div>
+          <span class="art-ground" aria-hidden="true"></span>
+        </div>
+        <a class="scroll-cue" href="#story"><span></span> 往下探索</a>
+      </section>
+
+      <div class="ticker" aria-label="臺科大學習關鍵字">
+        <div class="ticker-track" aria-hidden="true">
+          <span>試著做</span><b>✳</b><span>跨域學</span><b>✳</b><span>一起想</span><b>✳</b><span>連結世界</span><b>✳</b><span>試著做</span><b>✳</b><span>跨域學</span><b>✳</b><span>一起想</span><b>✳</b><span>連結世界</span><b>✳</b>
+        </div>
+      </div>
+      </div>
+
+      <div class="book-page" data-book-page="about" data-book-title="認識台科大">
+      <section class="about-ntust section-pad" id="about" aria-labelledby="about-title">
+        <div class="section-heading about-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> GET TO KNOW TAIWAN TECH</p>
+          <h2 class="typewriter-title" id="about-title">認識台科大</h2>
+          <p>從校徽、校歌與世界排名，認識臺科大的不同面貌。</p>
+        </div>
+
+        <nav class="about-index" aria-label="認識台科大內容">
+          <a href="#about-seal"><span>01</span> 校徽 <b aria-hidden="true">↘</b></a>
+          <a href="#about-anthem"><span>02</span> 校歌 <b aria-hidden="true">↘</b></a>
+          <a href="#about-ranking"><span>03</span> 世界排名 <b aria-hidden="true">↘</b></a>
+        </nav>
+
+        <div class="about-grid">
+          <article class="about-card about-seal" id="about-seal" aria-labelledby="about-seal-title">
+            <div class="about-seal-preview" role="group" aria-label="選擇校徽圖樣，查看螺帽與扳手意涵">
+              <div class="seal-hotspot-row" role="group" aria-label="切換校徽圖樣">
+                <button class="seal-hotspot seal-hotspot-icon" type="button" data-seal-part="ICON" aria-pressed="true" aria-controls="seal-detail seal-preview-image">
+                  <span class="seal-hotspot-index" aria-hidden="true">01</span><span>校徽</span>
+                </button>
+                <button class="seal-hotspot seal-hotspot-wrench" type="button" data-seal-part="wrench" aria-pressed="false" aria-controls="seal-detail seal-preview-image">
+                  <span class="seal-hotspot-index" aria-hidden="true">02</span><span>扳手</span>
+                </button>
+                <button class="seal-hotspot seal-hotspot-nut" type="button" data-seal-part="nut" aria-pressed="false" aria-controls="seal-detail seal-preview-image">
+                  <span class="seal-hotspot-index" aria-hidden="true">03</span><span>螺帽</span>
+                </button>
+              </div>
+              <img id="seal-preview-image" src="assets/NTUST_ICON.png" alt="國立臺灣科技大學完整校徽圖樣" />
+              <span class="seal-preview-hint">切換圖樣，查看校徽意涵</span>
+            </div>
+            <div class="about-card-copy">
+              <p class="card-kicker">01 · SCHOOL EMBLEM</p>
+              <h3 id="about-seal-title">台科大校徽</h3>
+              <div class="about-placeholder">
+                <p><strong>國立臺灣科技大學</strong>的校徽<strong>核心意象由六角螺絲（或螺帽）與扳手結合而成，象徵著務實動手做、工程技術以及以雙手與專業推動工業發展的精神</strong>。</p>
+                <h4>造型與設計意涵</h4>
+                <ul>
+                  <li><strong>六角螺絲／螺帽：</strong>代表工業與精密製造的基礎。</li>
+                  <li><strong>扳手：</strong>象徵實作技術與雙手，傳達透過動手操作與工程專業貢獻產業的理念。</li>
+                  <li><strong>整體識別：</strong>常見於藍色圓形底色搭配校名或「臺科大」字樣，展現理工與實務導向的學校特色。</li>
+                  <li><strong>吉祥物聯想：</strong>學校後來推出的校園吉祥物 <strong>Tiger Duck</strong>，也巧妙延續了校徽的元素與諧音。</li>
+                  <li><strong>老虎「坂守」：</strong>呼應校徽中的「扳手」意象。</li>
+                  <li><strong>鴨子「蘿絲」：</strong>呼應校徽中的「螺絲」意象。</li>
+                </ul>
+                <div class="seal-detail-panel">
+                  <span class="seal-detail-label">校徽線索</span>
+                  <p id="seal-detail" aria-live="polite">校徽以扳手與六角螺帽為核心意象，傳達務實實作與工程專業。</p>
+                </div>
+              </div>
+              <span class="about-status">圖像 / 說明</span>
+            </div>
+          </article>
+
+          <article class="about-card about-anthem" id="about-anthem" aria-labelledby="about-anthem-title">
+            <div class="anthem-preview" id="anthem-preview">
+              <span class="anthem-note" aria-hidden="true">♪</span>
+              <div class="anthem-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="anthem-preview-label" id="anthem-preview-label" aria-live="polite">純 Lo-fi 伴奏版</span>
+              <audio class="anthem-audio" controls preload="metadata" aria-label="播放臺科大校歌純 Lo-fi 伴奏版">
+                <source src="assets/ntust-anthem-lofi.wav" type="audio/wav" />
+                您的瀏覽器不支援音訊播放。
+              </audio>
+            </div>
+            <div class="about-card-copy">
+              <p class="card-kicker">02 · SCHOOL ANTHEM</p>
+              <h3 id="about-anthem-title">校歌</h3>
+              <p class="anthem-copy-label">臺科大校歌歌詞</p>
+              <p class="anthem-lyrics">巍巍吾校，臺灣科大；濟濟群英，科技前鋒。<br />
+                日新月異，推廣教育；千錘百鍊，發展智能。<br />
+                深研科技，為經濟繁榮努力；砥礪志節，為國家建設獻身。<br />
+                唯精唯誠，至善至真；同心同德，必勝必成。<br />
+                濟濟群英，科技前鋒；千錘百鍊，發展智能。<br />
+                巍巍吾校，臺灣科大；巍巍吾校，臺灣科大。</p>
+            </div>
+          </article>
+
+          <article class="about-card about-ranking" id="about-ranking" aria-labelledby="about-ranking-title">
+            <div class="ranking-preview">
+              <div class="ranking-preview-top"><span>WORLD & ASIA RANKING · 2018–2027</span></div>
+              <label class="ranking-agency-label" for="ranking-agency">排名機構</label>
+              <select class="ranking-agency" id="ranking-agency" aria-label="選擇排名機構">
+                <option value="THE">THE</option>
+                <option value="QS">QS</option>
+              </select>
+              <p class="ranking-current-highlight" id="ranking-current-highlight" aria-live="polite">最新年度排名載入中…</p>
+              <div class="ranking-chart-wrap">
+                <canvas id="ranking-chart" role="img" aria-label="THE 世界與亞洲大學排名趨勢圖"></canvas>
+              </div>
+              <p class="ranking-chart-note" id="ranking-chart-note">名次數字越小越前；左右軸分別顯示世界與亞洲排名，THE 世界區間取中點。</p>
+              <p class="ranking-chart-status" id="ranking-chart-status" role="status" aria-live="polite" hidden></p>
+            </div>
+            <div class="about-card-copy">
+              <p class="card-kicker">03 · GLOBAL RANKINGS</p>
+              <h3 id="about-ranking-title">世界排名</h3>
+              <div class="about-placeholder ranking-data">
+                <p class="ranking-table-intro" id="ranking-table-intro">2018–2027 年度排名｜THE英國泰晤士報高等教育特刊（Times Higher Education，THE）</p>
+                <div class="ranking-table-scroll" tabindex="0" aria-label="年度排名資料表，可水平捲動">
+                  <table class="ranking-table">
+                    <thead>
+                      <tr>
+                        <th scope="col" data-ranking-sort-column="year" aria-sort="ascending"><button class="ranking-sort-button" type="button" data-ranking-sort="year">年度 <span class="ranking-sort-indicator" aria-hidden="true">↑</span></button></th>
+                        <th scope="col" data-ranking-sort-column="world" aria-sort="none"><button class="ranking-sort-button" type="button" data-ranking-sort="world">世界排名 <span class="ranking-sort-indicator" aria-hidden="true">↕</span></button></th>
+                        <th scope="col" data-ranking-sort-column="asia" aria-sort="none"><button class="ranking-sort-button" type="button" data-ranking-sort="asia">亞洲排名 <span class="ranking-sort-indicator" aria-hidden="true">↕</span></button></th>
+                      </tr>
+                    </thead>
+                    <tbody id="ranking-table-body">
+                      <tr><td colspan="3">排名資料載入中…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="ranking-table-note" id="ranking-table-note">英國泰晤士報高等教育特刊（THE）的世界排名保留原榜單區間，趨勢圖以區間中點繪製。名次前的「=」表示並列名次。null 表示該年度區域榜單截至資料更新日尚未公布。</p>
+                <div class="ranking-sources" id="ranking-sources" aria-label="排名資料來源"></div>
+                <p class="ranking-table-status" id="ranking-table-status" role="status" aria-live="polite"></p>
+              </div>
+              <span class="about-status">2018–2027 / THE / QS</span>
+            </div>
+          </article>
+        </div>
+      </section>
+      </div>
+
+      <div class="book-page" data-book-page="story" data-book-title="臺科大特色">
+      <section class="story section-pad" id="story" aria-labelledby="story-title">
+        <div class="section-heading heading-centered">
+          <p class="eyebrow">FIRST, THE BIG PICTURE</p>
+          <h2 class="typewriter-title" id="story-title">在臺科大，<span>學習會走出課堂。</span></h2>
+          <p>從專業實作到跨領域合作，學習可以一路連到真實世界。</p>
+        </div>
+
+        <div class="story-grid">
+          <div class="pi-card">
+            <div class="pi-card-top">
+              <div class="pi-card-heading">
+                <div class="pi-part-selectors" role="group" aria-label="選擇 π 型能力">
+                  <button class="pi-marker pi-marker-practice" type="button" data-pi-part="practice" aria-label="選擇專業實作能力" aria-pressed="true" aria-controls="pi-shape pi-detail">A</button>
+                  <button class="pi-marker pi-marker-across" type="button" data-pi-part="across" aria-label="選擇跨域思考能力" aria-pressed="false" aria-controls="pi-shape pi-detail">B</button>
+                  <button class="pi-marker pi-marker-integration" type="button" data-pi-part="integration" aria-label="選擇整合應用能力" aria-pressed="false" aria-controls="pi-shape pi-detail">C</button>
+                </div>
+                <span class="mini-sticker">NTUST IDEA</span>
+              </div>
+              <span class="pi-star" aria-hidden="true">✳</span>
+            </div>
+            <div class="pi-shape" id="pi-shape" data-active-part="practice" role="img" aria-label="π 型人才圖，已選擇專業實作能力">
+              <svg class="pi-diagram" viewBox="0 0 420 180" aria-hidden="true" focusable="false">
+                <path class="pi-segment pi-segment-across" d="M72 34H348" />
+                <path class="pi-segment pi-segment-practice" d="M145 34V148" />
+                <path class="pi-segment pi-segment-integration" d="M275 34V148" />
+              </svg>
+            </div>
+            <h3>長出自己的 π 型能力</h3>
+            <p class="pi-intro">點選上方的 A、B、C，探索三種互相支援的能力。</p>
+            <p class="pi-detail" id="pi-detail" aria-live="polite">專業實作：把基礎知識動手做成作品、程式或解決方案，再依測試結果修正。</p>
+            <div class="pi-legend" aria-label="π 型能力圖例"><span><i class="legend-dot dot-yellow"></i>A 專業實作</span><span><i class="legend-dot dot-coral"></i>B 跨域思考</span><span><i class="legend-dot dot-green"></i>C 整合應用</span></div>
+          </div>
+          <div class="skill-list">
+            <article class="skill-card skill-yellow" data-skill-part="practice">
+              <span class="skill-number">A</span>
+              <div><p class="card-kicker">LEARN BY DOING</p><h3>把知識拿來試試看</h3><p class="skill-description">從專業基礎出發，練習把概念變成設計、作品、程式或解決方案。</p><button class="skill-scenario-toggle" type="button" data-scenario-toggle aria-expanded="false" aria-controls="scenario-practice">看一個情境 <span aria-hidden="true">＋</span></button></div>
+              <span class="skill-icon" aria-hidden="true">↗</span>
+              <div class="skill-scenario-panel" id="scenario-practice" hidden><p><strong>情境</strong> 團隊要做一個會提醒使用者澆水的智慧盆栽。</p><p><strong>坂守的做法</strong> 組裝濕度感測器、寫入判斷程式，測試不同土壤條件後再調整。</p><p><strong>成果</strong> 盆栽能在需要澆水時發出提示。</p></div>
+            </article>
+            <article class="skill-card skill-coral" data-skill-part="across">
+              <span class="skill-number">B</span>
+              <div><p class="card-kicker">THINK ACROSS</p><h3>讓不同想法碰在一起</h3><p class="skill-description">工程、管理、設計、人文都能成為看問題的角度，也能彼此合作。</p><button class="skill-scenario-toggle" type="button" data-scenario-toggle aria-expanded="false" aria-controls="scenario-integrate">看一個情境 <span aria-hidden="true">＋</span></button></div>
+              <span class="skill-icon" aria-hidden="true">⌘</span>
+              <div class="skill-scenario-panel" id="scenario-integrate" hidden><p><strong>情境</strong> 校園活動希望減少一次性餐具。</p><p><strong>坂守與蘿絲的做法</strong> 團隊結合使用者觀察、設計和營運流程，規劃容器回收與歸還方式。</p><p><strong>成果</strong> 提出方便參與者使用的循環餐具方案。</p></div>
+            </article>
+            <article class="skill-card skill-green" data-skill-part="integration">
+              <span class="skill-number">C</span>
+              <div><p class="card-kicker">CONNECT TO THE WORLD</p><h3>把眼光連到更遠的地方</h3><p class="skill-description">培養溝通與國際連結的能力，讓專業能和世界對話。</p><button class="skill-scenario-toggle" type="button" data-scenario-toggle aria-expanded="false" aria-controls="scenario-connect">看一個情境 <span aria-hidden="true">＋</span></button></div>
+              <span class="skill-icon" aria-hidden="true">◎</span>
+              <div class="skill-scenario-panel" id="scenario-connect" hidden><p><strong>情境</strong> 臺科大團隊和海外學校一起完成專題。</p><p><strong>坂守與蘿絲的做法</strong> 坂守整理技術規格和測試結果，蘿絲協助雙方確認語言、時程與分工。</p><p><strong>成果</strong> 跨校團隊完成並共同展示專題原型。</p></div>
+            </article>
+          </div>
+        </div>
+
+      </section>
+
+      </div>
+      <div class="book-page" data-book-page="colleges" data-book-title="探索學院">
+      <section class="colleges section-pad" id="colleges" aria-labelledby="colleges-title">
+        <div class="section-heading">
+          <p class="eyebrow">FIND YOUR FIELD</p>
+          <h2 class="typewriter-title" id="colleges-title">七個學院，<br /><span>七種開始的方法。</span></h2>
+          <p>還不確定要念什麼？先從你感興趣的問題開始找線索。</p>
+        </div>
+
+        <div class="interest-box">
+          <div class="interest-intro"><span class="interest-pencil" aria-hidden="true">✎</span><strong>我比較好奇……</strong><small>選一個方向，看看可以從哪裡開始。</small></div>
+          <div class="interest-options" role="group" aria-label="依興趣推薦學院">
+            <button type="button" data-interest="build">拆解與製作</button>
+            <button type="button" data-interest="digital">科技與數位生活</button>
+            <button type="button" data-interest="create">設計與創意</button>
+            <button type="button" data-interest="people">人與社會</button>
+          </div>
+          <p class="interest-result" id="interest-result" aria-live="polite">這些只是探索起點，點開卡片看看每個學院的方向。</p>
+          <button class="clear-interest" id="clear-interest" type="button" hidden>顯示全部學院 ↺</button>
+        </div>
+
+        <div class="college-controls">
+          <span>學院快速篩選</span>
+          <div class="filter-options" role="group" aria-label="學院分類">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部 07</button>
+            <button class="filter-button" type="button" data-filter="science" aria-pressed="false">科技與工程</button>
+            <button class="filter-button" type="button" data-filter="design" aria-pressed="false">商管與設計</button>
+            <button class="filter-button" type="button" data-filter="cross" aria-pressed="false">人文與跨域</button>
+          </div>
+        </div>
+
+        <div class="college-grid" id="college-grid">
+          <details class="college-card college-yellow" data-college="engineering" data-category="science" data-interests="build">
+            <summary><span class="college-count">01 / 07</span><span class="college-symbol symbol-gear" aria-hidden="true">⚙</span><h3>工程學院</h3><p>把原理變成技術與工程解法。</p><span class="card-open">＋</span></summary>
+            <div class="college-detail"><p>從機械、材料、化學到營建，理解技術如何建起可靠、可用的世界。</p><span class="detail-tags">機械 · 材料 · 化工 · 營建</span></div>
+          </details>
+          <details class="college-card college-blue" data-college="electrical" data-category="science" data-interests="digital build">
+            <summary><span class="college-count">02 / 07</span><span class="college-symbol symbol-wave" aria-hidden="true">⌁</span><h3>電資學院</h3><p>探索電子、電機與資訊科技。</p><span class="card-open">＋</span></summary>
+            <div class="college-detail"><p>從晶片與電路，到軟體、網路與智慧系統，讓數位技術真的運作。</p><span class="detail-tags">電子 · 電機 · 資訊 · 光電</span></div>
+          </details>
+          <details class="college-card college-coral" data-college="management" data-category="design" data-interests="digital people create">
+            <summary><span class="college-count">03 / 07</span><span class="college-symbol symbol-chart" aria-hidden="true">↗</span><h3>管理學院</h3><p>用管理思維理解組織與市場。</p><span class="card-open">＋</span></summary>
+            <div class="college-detail"><p>把商業、資訊與資料放在一起思考，練習從複雜情境中找到行動方案。</p><span class="detail-tags">工管 · 企管 · 資管 · 財金</span></div>
+          </details>
+          <details class="college-card college-pink" data-college="design" data-category="design" data-interests="create">
+            <summary><span class="college-count">04 / 07</span><span class="college-symbol symbol-star" aria-hidden="true">✳</span><h3>設計學院</h3><p>讓設計回應人的真實需要。</p><span class="card-open">＋</span></summary>
+            <div class="college-detail"><p>在建築與設計中觀察生活，把洞察轉成空間、產品與互動體驗。</p><span class="detail-tags">建築 · 設計 · 互動</span></div>
+          </details>
+          <details class="college-card college-green" data-college="humanities" data-category="cross" data-interests="people">
+            <summary><span class="college-count">05 / 07</span><span class="college-symbol symbol-book" aria-hidden="true">〝</span><h3>人文社會學院</h3><p>從語言、教育與社會理解人。</p><span class="card-open">＋</span></summary>
+            <div class="college-detail"><p>科技與人一直相互影響；在語言、教育和社會觀察中，找到另一種提問方式。</p><span class="detail-tags">應用外語 · 數位學習 · 人文</span></div>
+          </details>
+          <details class="college-card college-lilac" data-college="applied" data-category="science" data-interests="digital build">
+            <summary><span class="college-count">06 / 07</span><span class="college-symbol symbol-plus" aria-hidden="true">⊕</span><h3>應用科技學院</h3><p>把新興科技帶進不同應用。</p><span class="card-open">＋</span></summary>
+            <div class="college-detail"><p>以跨領域方式接觸前沿科技，思考它如何應用在健康、材料與生活情境。</p><span class="detail-tags">應用科技 · 醫學工程 · 色彩科技</span></div>
+          </details>
+          <details class="college-card college-orange" data-college="innovation" data-category="cross" data-interests="build digital create">
+            <summary><span class="college-count">07 / 07</span><span class="college-symbol symbol-link" aria-hidden="true">⤳</span><h3>產學創新學院</h3><p>讓學習和產業現場彼此連結。</p><span class="card-open">＋</span></summary>
+            <div class="college-detail"><p>面對產業正在改變的問題，透過實務學習把知識帶進真實情境。</p><span class="detail-tags">產業連結 · 實務學習 · 創新</span></div>
+          </details>
+        </div>
+        <p class="college-note">學院簡介是探索起點；課程、招生與系所資訊請以臺科大官方網站最新公告為準。</p>
+      </section>
+
+      </div>
+      <div class="book-page" data-book-page="campus" data-book-title="校園地圖">
+      <section class="campus section-pad" id="campus" aria-labelledby="campus-title">
+        <div class="campus-heading">
+          <div class="section-heading">
+            <p class="eyebrow">YOUR CAMPUS, YOUR ROUTE</p>
+            <h2 class="typewriter-title" id="campus-title">想先去哪裡？<br /><span>點地圖逛逛看。</span></h2>
+          </div>
+          <p>這張校園配置圖由坂守和蘿絲挑了幾個起點。點地圖上的標記，看看它們各自是什麼地方。</p>
+        </div>
+
+        <div class="campus-explorer">
+          <div class="map-card">
+            <div class="map-topline">
+              <div class="map-topline-main">
+                <span class="map-brand"><i class="map-live-dot"></i> TAIWAN TECH CAMPUS</span>
+                <div class="map-tabs" role="tablist" aria-label="校園地圖分類">
+                  <button class="map-tab" id="map-tab-academic" type="button" role="tab" aria-selected="true" aria-controls="map-canvas" data-map-category="academic">教學大樓</button>
+                  <button class="map-tab" id="map-tab-administration" type="button" role="tab" aria-selected="false" aria-controls="map-canvas" data-map-category="administration" tabindex="-1">行政處室</button>
+                  <button class="map-tab" id="map-tab-public" type="button" role="tab" aria-selected="false" aria-controls="map-canvas" data-map-category="public" tabindex="-1">公共與宿舍</button>
+                </div>
+              </div>
+              <button class="map-open-button" type="button" id="open-map">放大看完整地圖 <span aria-hidden="true">⤢</span></button>
+            </div>
+            <div class="map-canvas" id="map-canvas" role="tabpanel" tabindex="0" aria-labelledby="map-tab-academic">
+              <img src="assets/ntust-campus-map.jpg" alt="臺科大校園平面配置圖，標示教學大樓、行政處室、公共設施與宿舍建築。" />
+              <div class="map-pin-layer" id="map-pin-layer" aria-label="校園地標"></div>
+            </div>
+            <div class="map-legend"><span><i></i> 點選標記查看地點</span><span>代碼與編號依配置圖；00 為訪客入口</span></div>
+          </div>
+
+          <aside class="place-card" aria-live="polite" aria-atomic="true">
+            <div class="place-card-top"><span class="place-index" id="place-index">T1 · 07</span><span class="place-squiggle" aria-hidden="true">〰</span></div>
+            <div class="place-illustration" id="place-illustration" aria-hidden="true">↗</div>
+            <p class="card-kicker" id="place-kicker">START WITH ENGINEERING</p>
+            <h3 id="place-title">T1 第一教學大樓</h3>
+            <p class="place-description" id="place-description">工程學院與自動化及控制相關教學、研究空間。沿著自己的問題，從基礎課程一步步動手。</p>
+            <div class="place-meta" id="place-meta">
+              <span class="place-meta-heading">主要單位與設施</span>
+              <ul class="place-facilities" id="place-facilities">
+                <li>工程學院</li>
+                <li>自動化及控制研究所</li>
+              </ul>
+            </div>
+            <div class="route-controls">
+              <span>或挑一條小路線</span>
+              <button type="button" data-route="study">想找讀書空間</button>
+              <button type="button" data-route="friends">想看看生活熱點</button>
+              <button type="button" data-route="arrive">第一次來校園</button>
+            </div>
+          </aside>
+        </div>
+        <p class="map-footnote">地圖與建物名稱依據專案提供的臺科大校園配置圖整理；校內開放與使用資訊請以現場公告為準。</p>
+      </section>
+
+      </div>
+      <div class="book-page" data-book-page="visit" data-book-title="來校看看">
+      <section class="visit section-pad" id="visit" aria-labelledby="visit-title">
+        <div class="visit-sticker" aria-hidden="true"><span>COME<br />SAY HI!</span><b>↗</b></div>
+        <div class="visit-copy">
+          <p class="eyebrow">SEE YOU ON CAMPUS</p>
+          <h2 class="typewriter-title" id="visit-title">準備好出發了嗎？</h2>
+          <p>來臺北走走，感受校園的日常。出發前記得確認活動與開放資訊。</p>
+          <div class="address-card"><span class="address-icon" aria-hidden="true">⌖</span><div><small>TAIWAN TECH · TAIPEI CAMPUS</small><strong>106 臺北市大安區基隆路四段 43 號</strong></div></div>
+          <div class="visit-actions">
+            <a class="button button-dark" href="https://www.google.com/maps/place/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8/@25.0132583,121.5379806,17z/data=!3m2!4b1!5s0x3442aa2109e7567d:0xb9be661f47527977!4m6!3m5!1s0x3442aa2176c4c0ad:0x90db5e44ee29f455!8m2!3d25.0132583!4d121.5405609!16s%2Fm%2F026_k83" target="_blank" rel="noreferrer">用 Google Maps 規劃路線 <span aria-hidden="true">↗</span></a>
+            <div class="visit-link-group">
+              <nav class="visit-social-links" aria-label="臺科大社群與育成中心">
+                <a href="https://www.ntust.edu.tw/" target="_blank" rel="noreferrer" aria-label="臺科大官方網站"><img src="assets/NTUST_ICON_64.png" alt="" /></a>
+                <a href="https://www.instagram.com/ntust.official/" target="_blank" rel="noreferrer" aria-label="臺科大 Instagram"><img src="assets/IG.png" alt="" /></a>
+                <a href="https://www.linkedin.com/school/national-taiwan-university-of-science-and-technology/posts/" target="_blank" rel="noreferrer" aria-label="臺科大 LinkedIn"><img src="assets/IN.png" alt="" /></a>
+                <a href="https://www.facebook.com/NTUST.official#" target="_blank" rel="noreferrer" aria-label="臺科大 Facebook"><img src="assets/FB.png" alt="" /></a>
+                <a href="https://everc.ntust.edu.tw/" target="_blank" rel="noreferrer" aria-label="臺科大育成中心 EVERC"><img src="assets/EVERC_LOGO.png" alt="" /></a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="visit-mascots" aria-hidden="true"><img data-mascot="benjamin" data-mascot-action="walk-brisk" src="assets/benjamin-walk-brisk.gif" alt="" /><img data-mascot="rossie" data-mascot-action="walk-brisk" src="assets/rossie-walk-brisk.gif" alt="" /></div>
+      </section>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><div><strong>TAIWAN TECH</strong><small>一起認識臺科大</small></div></div>
+      <p>一趟從好奇開始的校園探索。</p>
+      <div class="footer-links"><a href="https://www.ntust.edu.tw/p/412-1000-95.php?Lang=zh-tw" target="_blank" rel="noreferrer">學校簡介</a><a href="https://rookie.ntust.org/" target="_blank" rel="noreferrer">新生資訊欄</a><button class="footer-link-button" id="open-knowledge" type="button">台科大知識站</button><a href="#top">回到頂端 ↑</a></div>
+      <small class="footer-credit">內容依臺科大公開簡介整理；吉祥物插畫與校園配置圖取自本專案提供素材。© <span id="copyright-year">2026</span> Taiwan Tech Explorer</small>
+    </footer>
+      </div>
+
+      <div class="book-controls" id="book-controls" role="group" aria-label="書本翻頁控制" hidden>
+        <button class="book-controls-toggle" id="book-controls-toggle" type="button" aria-label="展開翻頁控制" aria-expanded="false" aria-controls="previous-page page-progress next-page">
+          <span class="controls-open-mark" aria-hidden="true">⌃</span><span class="controls-close-mark" aria-hidden="true">⌄</span>
+        </button>
+        <button class="book-arrow" type="button" id="previous-page" aria-label="上一頁">← <span>上一頁</span></button>
+        <div class="page-progress" id="page-progress" aria-live="polite" aria-atomic="true">
+          <span class="page-count" id="page-count">封面 · 01 / 05</span>
+          <span class="progress-rail" aria-hidden="true"><i id="page-progress-fill"></i></span>
+        </div>
+        <button class="book-arrow" type="button" id="next-page" aria-label="下一頁"><span>下一頁</span> →</button>
+      </div>
+      <button class="back-to-top-control" id="back-to-top" type="button" aria-label="回到目前頁面頂端" title="回到目前頁面頂端" hidden>
+        <span class="back-to-top-icon" aria-hidden="true">↑</span>
+        <span class="back-to-top-label" aria-hidden="true">回到頂端</span>
+      </button>
+    </main>
+
+    <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title">
+      <div class="guide-dialog-top">
+        <button class="guide-dialog-close" type="button" id="close-guide" aria-label="關閉吉祥物導覽">×</button>
+      </div>
+      <section class="guide-panel" id="guide" aria-labelledby="guide-title">
+        <div class="guide-character is-recognizing-mascots" id="guide-character">
+          <div class="guide-character-ring" aria-hidden="true"></div>
+          <div class="guide-tag" id="guide-tag">
+            <span class="guide-tag-label" id="guide-tag-label">導覽員</span>
+            <div class="guide-mascot-choices" role="group" aria-label="選擇吉祥物導覽員">
+              <button type="button" data-guide-mascot="benjamin" aria-pressed="false">坂守</button>
+              <button type="button" data-guide-mascot="rossie" aria-pressed="false">蘿絲</button>
+            </div>
+          </div>
+          <div class="guide-avatar-pair" id="guide-avatar-pair" aria-label="坂守與蘿絲" aria-hidden="true">
+            <img class="guide-avatar guide-avatar-benjamin" id="guide-avatar-benjamin" data-mascot="benjamin" data-mascot-action="talk" src="assets/benjamin-talk.gif" alt="" aria-hidden="true" />
+            <img class="guide-avatar guide-avatar-rossie" id="guide-avatar-rossie" data-mascot="rossie" data-mascot-action="talk" src="assets/rossie-talk.gif" alt="" aria-hidden="true" />
+          </div>
+        </div>
+        <div class="guide-chat">
+          <div class="guide-chat-heading"><div><p class="card-kicker">A LITTLE INTRO, JUST FOR YOU</p><h3 id="guide-title">吉祥物帶路時間</h3></div><span class="live-dot"><i></i> 導覽中</span></div>
+          <div class="guide-message" id="guide-message" aria-live="off">
+            <span class="message-speaker" id="message-speaker">坂守 Benjamin 與蘿絲 Rossie</span>
+            <p id="message-text" aria-hidden="true">我們是臺科大的 Tiger Duck「老虎與鴨子」，名字的英文讀音呼應「台科大」。坂守（Benjamin）是老虎，名字取自校徽裡扳手的意象；蘿絲（Rossie）是鴨子，名字來自校徽的螺絲意象。這對吉祥物由臺科大設計系師生打造，代表務實手做的精神。接下來，選一位陪你認識校園！</p>
+            <span class="sr-only" id="guide-message-announcement" aria-live="polite" aria-atomic="true"></span>
+          </div>
+          <div class="guide-options" id="guide-options">
+            <button type="button" data-guide-mascot="benjamin">讓坂守 Benjamin 帶我導覽 <span aria-hidden="true">→</span></button>
+            <button type="button" data-guide-mascot="rossie">讓蘿絲 Rossie 帶我導覽 <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="guide-footer">
+            <nav class="guide-progress" id="guide-progress" aria-label="導覽步驟，選擇可返回該介紹段落">
+              <span class="guide-progress-rail" aria-hidden="true"><i id="guide-progress-fill"></i></span>
+              <button class="guide-progress-step" type="button" data-guide-step="mascots" aria-label="第 1 步：認識吉祥物" disabled><span class="guide-progress-node">1</span><span class="guide-progress-label">認識吉祥物</span></button>
+              <button class="guide-progress-step" type="button" data-guide-step="about" aria-label="第 2 步：認識台科大" disabled><span class="guide-progress-node">2</span><span class="guide-progress-label">認識台科大</span></button>
+              <button class="guide-progress-step" type="button" data-guide-step="learning" aria-label="第 3 步：臺科大怎麼學？" disabled><span class="guide-progress-node">3</span><span class="guide-progress-label">學習特色</span></button>
+              <button class="guide-progress-step" type="button" data-guide-step="colleges" aria-label="第 4 步：七個學院在學什麼？" disabled><span class="guide-progress-node">4</span><span class="guide-progress-label">七個學院</span></button>
+              <button class="guide-progress-step" type="button" data-guide-step="campus" aria-label="第 5 步：帶我逛校園" disabled><span class="guide-progress-node">5</span><span class="guide-progress-label">逛校園</span></button>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </dialog>
+
+    <dialog class="knowledge-dialog" id="knowledge-dialog" aria-labelledby="knowledge-title">
+      <header class="knowledge-dialog-header">
+        <div>
+          <p class="card-kicker">YOUR FIRST WEEKS, MADE EASIER</p>
+          <h2 id="knowledge-title">台科大知識站</h2>
+          <p class="knowledge-intro">從學號的小線索到新生常見問題，先把入學後常用的資訊收進口袋。</p>
+        </div>
+        <button class="knowledge-dialog-close" id="close-knowledge" type="button" aria-label="關閉台科大知識站">×</button>
+      </header>
+      <nav class="knowledge-toc" aria-label="知識主題捷徑">
+        <a href="#knowledge-student-id">學號怎麼編</a>
+        <a href="#knowledge-founding-departments">創校三大系</a>
+        <a href="#knowledge-orientation">新生入學指導</a>
+        <a href="#knowledge-military">兵役調查表</a>
+        <a href="#knowledge-student-record">學籍資料</a>
+        <a href="#knowledge-souvenirs">臺科紀念品</a>
+        <a href="#knowledge-faq">其他常被問的</a>
+      </nav>
+      <div class="knowledge-grid">
+        <section class="knowledge-group knowledge-group-trivia" aria-labelledby="knowledge-trivia-title">
+          <div class="knowledge-group-heading"><span class="knowledge-group-number">01 / TRIVIA</span><h3 id="knowledge-trivia-title">臺科冷知識</h3></div>
+          <article class="knowledge-item" id="knowledge-student-id">
+            <span class="knowledge-item-index">01</span>
+            <h4>學號怎麼編</h4>
+            <p>學號共九碼。以 <code>B11415001</code> 為例，每段各有用途：</p>
+            <dl class="knowledge-id-parts">
+              <div><dt>第 1 碼</dt><dd>學制代碼</dd></div>
+              <div><dt>第 2–4 碼</dt><dd>入學學年度</dd></div>
+              <div><dt>第 5–6 碼</dt><dd>系所代碼</dd></div>
+              <div><dt>第 7 碼</dt><dd>班級代碼</dd></div>
+              <div><dt>第 8–9 碼</dt><dd>流水號</dd></div>
+            </dl>
+            <p class="knowledge-note">學制代碼包括 A（二技）、B（四技）、M（碩士）、D（博士）、F（外籍生／交換生）。班級代碼從 0（甲班）、1（乙班）、2（丙班）依序排列。年級則依入學學年度往後換算。</p>
+          </article>
+          <article class="knowledge-item" id="knowledge-founding-departments">
+            <span class="knowledge-item-index">02</span>
+            <h4>創校三大系</h4>
+            <p>臺科大於 1974 年創校，最早設立的三個系所代碼依序為：</p>
+            <ol class="knowledge-department-list">
+              <li><b>01</b> 工業管理系</li>
+              <li><b>02</b> 電子工程系</li>
+              <li><b>03</b> 機械工程系</li>
+            </ol>
+          </article>
+          <a class="knowledge-source-link" href="https://rookie.ntust.org/article/trivia/" target="_blank" rel="noreferrer">閱讀「臺科冷知識」原文 <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="knowledge-group knowledge-group-faq" aria-labelledby="knowledge-faq-title">
+          <div class="knowledge-group-heading"><span class="knowledge-group-number">02 / NEW STUDENT FAQ</span><h3 id="knowledge-faq-title">新生常見問題</h3></div>
+          <article class="knowledge-item" id="knowledge-orientation">
+            <span class="knowledge-item-index">03</span>
+            <h4>新生入學指導一定要參加嗎</h4>
+            <p>全校性的上午入學說明並非必到；下午的系上新生茶會則很值得參加，能先認識同學與學長姐。各系時間不同，請留意系學會公告。</p>
+          </article>
+          <article class="knowledge-item" id="knowledge-military">
+            <span class="knowledge-item-index">04</span>
+            <h4>兵役調查表怎麼填</h4>
+            <p>依自己的服役與身分狀況選填：尚未服役者通常辦理緩徵，已服役者選儘後召集；免役或除役等情況依表單選項填寫。</p>
+            <p class="knowledge-note">表單選項可能依當年度公告及系統顯示的年次調整，填寫前請核對<a href="https://student.ntust.edu.tw/p/406-1053-79901,r1678.php?Lang=zh-tw" target="_blank" rel="noreferrer">學務處生活輔導組說明 ↗</a>。</p>
+          </article>
+          <article class="knowledge-item" id="knowledge-student-record">
+            <span class="knowledge-item-index">05</span>
+            <h4>學籍系統的資料都一定要填嗎</h4>
+            <p>能填的欄位建議一次完成。缺漏資料可能需要後續補件，也可能影響獎助學金、就學貸款或其他申請資格。</p>
+          </article>
+          <article class="knowledge-item" id="knowledge-souvenirs">
+            <span class="knowledge-item-index">06</span>
+            <h4>臺科紀念品哪裡買</h4>
+            <p>可以到臺科大授權的酷樂網線上商店看看校園服飾、文具和紀念品。</p>
+            <a class="knowledge-inline-link" href="https://ntustgift.colaz.com.tw/" target="_blank" rel="noreferrer">前往臺科大酷樂網 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="knowledge-item" id="knowledge-faq">
+            <span class="knowledge-item-index">07</span>
+            <h4>其他常被問的</h4>
+            <ul class="knowledge-faq-list">
+              <li><b>系服要買嗎？</b>看各系安排與個人意願，有些系會隨系費提供，也有些需要另外購買。</li>
+              <li><b>會有直屬學長姐嗎？</b>各系制度不同，向系學會詢問最準。</li>
+              <li><b>課本買實體或電子版？</b>可依攜帶需求和使用習慣選擇，也要先確認課程提供的合法教材來源。</li>
+              <li><b>可以去修臺大的課嗎？</b>依排課與跨校選課規則安排，請查看當學期選課公告。</li>
+            </ul>
+          </article>
+          <a class="knowledge-source-link" href="https://rookie.ntust.org/article/other-question/" target="_blank" rel="noreferrer">閱讀「新生常見問題」原文 <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+      <p class="knowledge-disclaimer">本頁為新生資訊摘要；兵役與學籍作業請以臺科大當年度公告為準。</p>
+    </dialog>
+
+    <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-dialog-title">
+      <div class="dialog-top"><div><p class="card-kicker">TAIWAN TECH CAMPUS</p><h2 id="map-dialog-title">校園配置圖</h2></div><button type="button" id="close-map" aria-label="關閉地圖">×</button></div>
+      <img src="assets/ntust-campus-map.jpg" alt="臺科大校園平面配置圖完整檢視" />
+      <p>地圖來源：專案提供的臺科大校園配置圖。</p>
+    </dialog>
+    <div class="page-end" aria-hidden="true"></div>
+  </body>
+</html>
